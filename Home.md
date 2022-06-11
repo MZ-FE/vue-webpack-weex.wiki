@@ -1,1 +1,38 @@
-Welcome to the vue-webpack-weex wiki!
+# 快速上手
+
+## 1. 创建项目
+  * 可以通过脚手架创建
+```bash
+# 安装脚手架
+npm install -g mz-fe-cli
+
+# 创建项目（选择该模板）
+mz init
+```
+  * 国内网络环境直接通过脚手架创建可能会有点慢，可以在项目首页下载源码
+
+## 2. 项目配置
+主要需要设置的是项目根目录下的`.env`文件，`DEVICE_INFO`主要用于快速adb推送到手机和打包，下面几项配置主要用于作为埋点通用参数。
+
+## 3. 项目启动
+配置好之后可以安装依赖然后启动项目
+```
+# 安装依赖
+pnpm i
+
+# 启动dev服务，会监听文件修改并实时变化
+pnpm dev
+```
+等待片刻后项目即可启动完成，如果最后输出包含：`0 errors`字段说明已经启动完成并且打包成功
+
+## 4. 项目加载到美居
+最方便的方法是使用`pnpm adb`将文件通过adb push的方式推送到美居对应的文件目录，不过需要开启手机的USB调试并且和电脑进行认证才能使用adb。
+如果没办法开启USB调试的话只能将dist文件夹下的文件夹复制到：`Android/data/com.midea.ai.appliances/files/MideaHome`文件夹下。
+
+# 和IOT模板的区别
+1. sass版本不一样，[vue-webpack-weex](https://github.com/MZ-FE/vue-webpack-weex)使用最新的dart-sass，安装比node-sass方便很多，而且项目还支持使用less。
+2. 项目结构不一样，IOT的模板项目结构层级过多，使用比较麻烦，[vue-webpack-weex](https://github.com/MZ-FE/vue-webpack-weex)的项目结构则将原来的src/widgets/xxx下的结构直接放到src下。
+3. 版本更新的webpack，更加简洁的webpack配置文件。
+4. 自动化生成entry目录，只需要在src/views目录下创建一个文件夹，并且在该文件夹下创建一个index.vue即可自动生成一个指向该index.vue的entry文件。（如果有多层目录可能会导致无法正常使用webpack的alias）
+5. 支持vuex，使用vuex来进行全局状态管理可以让开发更加高效，项目更加简洁强壮。
+6. 在vuex的基础上编写好一些通用的业务代码，比如deviceInfo、deviceDetail数据获取、埋点相关的方法。

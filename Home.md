@@ -29,6 +29,13 @@ pnpm dev
 最方便的方法是使用`pnpm adb`将文件通过adb push的方式推送到美居对应的文件目录，不过需要开启手机的USB调试并且和电脑进行认证才能使用adb。
 如果没办法开启USB调试的话只能将dist文件夹下的文件夹复制到：`Android/data/com.midea.ai.appliances/files/MideaHome`文件夹下。
 
+# 细节点
+## 1. 埋点
+已经实现好一些埋点相关的操作方法（比如src/mixins/base.js里的viewappear方法），埋点相关信息需要在`.env`里配置，每个插件页都需要在里面添加`PAGE_XXX=XXX`，用来标注每个插件页名称，命名规则是：`scr/fooBar/index.vue`对应`.env`里的`PAGE_FOO_BAR`。
+## 2. entry生成规则
+entry自动生成的代码在`build/makeEntryFile.js`，比如生成entry文件的模板也在里面，可以按需修改。
+
+
 # 和IOT模板的区别
 1. sass版本不一样，[vue-webpack-weex](https://github.com/MZ-FE/vue-webpack-weex)使用最新的dart-sass，安装比node-sass方便很多，而且项目还支持使用less。
 2. 项目结构不一样，IOT的模板项目结构层级过多，使用比较麻烦，[vue-webpack-weex](https://github.com/MZ-FE/vue-webpack-weex)的项目结构则将原来的src/widgets/xxx下的结构直接放到src下。

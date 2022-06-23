@@ -34,7 +34,8 @@ pnpm dev
 已经实现好一些埋点相关的操作方法（比如src/mixins/base.js里的viewappear方法），埋点相关信息需要在`.env`里配置，每个插件页都需要在里面添加`PAGE_XXX=XXX`，用来标注每个插件页名称，命名规则是：`scr/fooBar/index.vue`对应`.env`里的`PAGE_FOO_BAR`。
 ## 2. entry生成规则
 entry自动生成的代码在`build/makeEntryFile.js`，比如生成entry文件的模板也在里面，可以按需修改。
-
+## 3. 控制无loading
+为了提升用户体验，以后的插件都统一做成控制时无loading弹窗，流程：用户控制设备->commit改变deviceDetail、luaControl/modelControl->等待`receiveMessage`全局事件->通过`updateDeviceDetail`更新deviceDetail。在receiveMessage全局事件里调用updateDeviceDetail默认添加了2s的防抖。案例可以参考风扇灯插件：[t0x13_fanlamp](http://git.midea.com/MideaIntelligentLighting/MSmart/t0x13_fanlamp)
 
 # 和IOT模板的区别
 1. sass版本不一样，[vue-webpack-weex](https://github.com/MZ-FE/vue-webpack-weex)使用最新的dart-sass，安装比node-sass方便很多，而且项目还支持使用less。

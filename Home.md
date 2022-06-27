@@ -1,3 +1,12 @@
+# 和IOT模板的区别
+1. sass版本不一样，[vue-webpack-weex](https://github.com/MZ-FE/vue-webpack-weex)使用最新的dart-sass，安装比node-sass方便很多，而且项目还支持使用less，但是同一个项目建议只使用同一个预处理器。
+2. 项目结构不一样，IOT的模板项目结构层级过多，使用比较麻烦，[vue-webpack-weex](https://github.com/MZ-FE/vue-webpack-weex)的项目结构则将原来的src/widgets/xxx下的结构直接放到src下。
+3. 版本更新的webpack，更加简洁的webpack配置文件。
+4. 自动化生成entry目录，只需要在src/views目录下创建一个文件夹，并且在该文件夹下创建一个index.vue即可自动生成一个指向该index.vue的entry文件。（如果有多层目录可能会导致无法正常使用webpack的alias）
+5. 支持vuex，使用vuex来进行全局状态管理可以让开发更加高效，项目更加简洁强壮。
+6. 在vuex的基础上编写好一些通用的业务代码，比如deviceInfo、deviceDetail数据获取、埋点相关的方法。
+
+
 # 快速上手
 
 ## 1. 创建项目
@@ -29,6 +38,26 @@ pnpm dev
 最方便的方法是使用`pnpm adb`将文件通过adb push的方式推送到美居对应的文件目录，不过需要开启手机的USB调试并且和电脑进行认证才能使用adb。
 如果没办法开启USB调试的话只能将dist文件夹下的文件夹复制到：`Android/data/com.midea.ai.appliances/files/MideaHome`文件夹下。
 
+# 目录结构
+项目的目录结构如下：
+```
+├───.husky                      // git钩子相关目录
+│   └───_                  
+├───build                       // 构建脚本和一些辅助工具
+└───src       
+    ├───assets                  // 资源目录
+    ├───common                  // 一些静态数据存放的目录
+    ├───components              // 组件
+    ├───css                     // 样式文件
+    ├───js                      // 美居服务和weex使用的一些js方法
+    ├───mixins                  // 混入的js存放目录，base.js需要混入到每个页面的父组件
+    ├───store                   // 全局状态管理
+    ├───util                    // 通常放业务无关的工具库
+    └───views                   // 页面目录，建议一个weex页面做一个目录，平铺在views目录下
+        ├───weex
+        └───welcome
+```
+
 # 细节点
 ## 1. 埋点
 已经实现好一些埋点相关的操作方法（比如src/mixins/base.js里的viewappear方法），埋点相关信息需要在`.env`里配置，每个插件页都需要在里面添加`PAGE_XXX=XXX`，用来标注每个插件页名称，命名规则是：`scr/fooBar/index.vue`对应`.env`里的`PAGE_FOO_BAR`。
@@ -36,11 +65,3 @@ pnpm dev
 entry自动生成的代码在`build/makeEntryFile.js`，比如生成entry文件的模板也在里面，可以按需修改。
 ## 3. 控制无loading
 为了提升用户体验，以后的插件都统一做成控制时无loading弹窗，流程：用户控制设备->commit改变deviceDetail、luaControl/modelControl->等待`receiveMessage`全局事件->通过`updateDeviceDetail`更新deviceDetail。在receiveMessage全局事件里调用updateDeviceDetail默认添加了2s的防抖。案例可以参考风扇灯插件：[t0x13_fanlamp](http://git.midea.com/MideaIntelligentLighting/MSmart/t0x13_fanlamp)
-
-# 和IOT模板的区别
-1. sass版本不一样，[vue-webpack-weex](https://github.com/MZ-FE/vue-webpack-weex)使用最新的dart-sass，安装比node-sass方便很多，而且项目还支持使用less。
-2. 项目结构不一样，IOT的模板项目结构层级过多，使用比较麻烦，[vue-webpack-weex](https://github.com/MZ-FE/vue-webpack-weex)的项目结构则将原来的src/widgets/xxx下的结构直接放到src下。
-3. 版本更新的webpack，更加简洁的webpack配置文件。
-4. 自动化生成entry目录，只需要在src/views目录下创建一个文件夹，并且在该文件夹下创建一个index.vue即可自动生成一个指向该index.vue的entry文件。（如果有多层目录可能会导致无法正常使用webpack的alias）
-5. 支持vuex，使用vuex来进行全局状态管理可以让开发更加高效，项目更加简洁强壮。
-6. 在vuex的基础上编写好一些通用的业务代码，比如deviceInfo、deviceDetail数据获取、埋点相关的方法。

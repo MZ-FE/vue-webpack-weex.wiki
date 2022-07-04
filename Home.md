@@ -26,17 +26,25 @@ mz init
 ## 3. 项目启动
 配置好之后可以安装依赖然后启动项目
 ```
+# 先保证项目是一个git仓库
+git init
+
 # 安装依赖
 pnpm i
 
 # 启动dev服务，会监听文件修改并实时变化
 pnpm dev
 ```
-等待片刻后项目即可启动完成，如果最后输出包含：`0 errors`字段说明已经启动完成并且打包成功
+由于项目用到husky来挂载git hook，而husky的安装依赖git仓库，如果没有先`git init`再`pnpm i`，就会导致husky安装失败。
+`pnpm dev`后等待片刻后项目即可启动完成，如果最后输出包含：`0 errors`字段说明已经启动完成并且打包成功
 
 ## 4. 项目加载到美居
 最方便的方法是使用`pnpm adb`将文件通过adb push的方式推送到美居对应的文件目录，不过需要开启手机的USB调试并且和电脑进行认证才能使用adb。
 如果没办法开启USB调试的话只能将dist文件夹下的文件夹复制到：`Android/data/com.midea.ai.appliances/files/MideaHome`文件夹下。
+
+## 5. 版本管理
+项目采用husky来实现git hook，并且建议使用`commitizen`来规范commit信息，可以通过`pnpm cz`或者`npx cz`来使用`commitizen`。
+如果需要发版的话可以使用`standard-version`工具，简单的发版只需要使用：`pnpm release`，如果需要自定义，比如自定义版本号、自定义后缀的话可以查看：[standard-version](https://github.com/conventional-changelog/standard-version)官网
 
 # 目录结构
 项目的目录结构如下：

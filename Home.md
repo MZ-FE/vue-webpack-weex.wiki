@@ -68,7 +68,7 @@ pnpm dev
 
 # 细节点
 ## 1. 埋点
-已经实现好一些埋点相关的操作方法（比如src/mixins/base.js里的viewappear方法），埋点相关信息需要在`.env`里配置，每个插件页都需要在里面添加`PAGE_XXX=XXX`，用来标注每个插件页名称，命名规则是：`scr/fooBar/index.vue`对应`.env`里的`PAGE_FOO_BAR`。
+已经实现好一些埋点相关的操作方法（比如src/mixins/base.js里的viewappear方法），埋点相关信息需要在`.env`里配置，每个插件页都需要在里面添加`PAGE_XXX=XXX`，用来标注每个插件页名称，命名规则是：`scr/views/fooBar/index.vue`对应`.env`里的`PAGE_FOO_BAR`。
 ## 2. entry生成规则
 entry自动生成的代码在`build/makeEntryFile.js`，比如生成entry文件的模板也在里面，可以按需修改。
 ## 3. 控制无loading

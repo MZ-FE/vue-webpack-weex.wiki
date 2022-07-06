@@ -74,7 +74,7 @@ pnpm dev
 entry自动生成的代码在`build/makeEntryFile.js`，比如生成entry文件的模板也在里面，可以按需修改。
 
 ## 3. 控制无loading
-为了提升用户体验，以后的插件都统一做成控制时无loading弹窗，流程：用户控制设备->commit改变deviceDetail、luaControl/modelControl->等待`receiveMessage`全局事件->通过`updateDeviceDetail`更新deviceDetail。在receiveMessage全局事件里调用updateDeviceDetail默认添加了2s的防抖。案例可以参考风扇灯插件：[t0x13_fanlamp](http://git.midea.com/MideaIntelligentLighting/MSmart/t0x13_fanlamp)
+为了提升用户体验，以后的插件都统一做成控制时无loading弹窗，流程：用户控制设备->commit改变deviceDetail、下发操作：luaControl/modelControl->设置定时器->等待`receiveMessage`全局事件->通过`updateDeviceDetail`更新deviceDetail。在receiveMessage全局事件里调用updateDeviceDetail默认添加了4s的防抖。案例可以参考风扇灯插件：[t0x13_fanlamp](http://git.midea.com/MideaIntelligentLighting/MSmart/t0x13_fanlamp)
 
 ## 4. npm安装失败
 因为babel-loader的peerDependence并不包含webpack@5，所以使用npm安装可能会导致出错，安装时可以加上`–legacy-peer-deps`参数，解决错误。

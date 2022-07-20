@@ -5,6 +5,7 @@
 4. 自动化生成entry目录，只需要在src/views目录下创建一个文件夹，并且在该文件夹下创建一个index.vue即可自动生成一个指向该index.vue的entry文件。（如果有多层目录可能会导致无法正常使用webpack的alias）
 5. 支持vuex，使用vuex来进行全局状态管理可以让开发更加高效，项目更加简洁强壮。
 6. 在vuex的基础上编写好一些通用的业务代码，比如deviceInfo、deviceDetail数据获取、埋点相关的方法。
+7. `package.json`的version字段和打包构建流程生成的版本同步
 
 # 快速上手
 
@@ -52,6 +53,7 @@ pnpm dev
 ├───.husky                      // git钩子相关目录
 │   └───_                  
 ├───build                       // 构建脚本和一些辅助工具
+├───public                       // 静态资源文件，会被复制到dist
 └───src       
     ├───assets                  // 资源目录
     ├───common                  // 一些静态数据存放的目录

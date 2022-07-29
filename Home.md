@@ -89,4 +89,4 @@ import 'core-js/stable/array/at'
 const arr = [1,2,3]
 const lastItem = arr.at(-1)
 ```
-目前来说加入core-js应该只能向原型注入一些方法，如果是语法层面就不支持了，比如`let a = null; a ??= 1`
+目前来说加入core-js只能向原型注入一些方法，如果是语法层面就不支持了，比如`let a = null; a ??= 1`

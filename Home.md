@@ -80,3 +80,12 @@ entry自动生成的代码在`build/makeEntryFile.js`，比如生成entry文件�
 
 ## 4. npm安装失败
 因为babel-loader的peerDependence并不包含webpack@5，所以使用npm安装可能会导致出错，安装时可以加上`–legacy-peer-deps`参数，解决错误。
+
+## 5. 使用esnext方法
+目前项目的babel能够转移es2015-es2018和一部分的es2019语法，如果需要在当前的全局变量注入一些新的esnext语法，可以使用core-js垫片，将有需要的方法注入原型当中，使用方法如下：
+```js
+// 以es2022的Array.at方法为例
+import 'core-js/stable/array/at'
+const arr = [1,2,3]
+const lastItem = arr.at(-1)
+```

@@ -25,6 +25,9 @@ mz init
 主要需要设置的是项目根目录下的`.env`文件，主要是修改`PLUGIN_TYPE` 和 `SN8_OR_A0_LIST`，另外几项配置主要用于作为埋点通用参数，[埋点相关](https://github.com/MZ-FE/vue-webpack-weex/wiki#1-%E5%9F%8B%E7%82%B9)。
 还有一些在开发中可能要多次修改并查看修改结果的配置放在：`/src/config/index.js`，如果写在`.env`文件的话并使用webpack设置全局变量的话，每次修改就需要重启，写在`/src/config/index.js`则不需要重启。
 
+
+插件版本全局变量为`PLUGIN_VERSION`
+
 ## 3. 项目启动
 配置好之后可以安装依赖然后启动项目
 ```

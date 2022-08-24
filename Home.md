@@ -6,7 +6,7 @@
 5. 如果有多层目录，比如：view/dir1/dir2/dir3/index.vue，entry文件会转成dir1_dir2_dir3.js
 5. 支持vuex，使用vuex来进行全局状态管理可以让开发更加高效，项目更加简洁强壮。
 6. 在vuex的基础上编写好一些通用的业务代码，比如deviceInfo、deviceDetail数据获取、埋点相关的方法。
-7. `package.json`的version字段和打包构建流程生成的版本同步
+7. `package.json`的version字段和打包构建流程生成的版本同步，插件版本全局变量为`PLUGIN_VERSION`
 
 # 快速上手
 

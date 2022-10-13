@@ -23,13 +23,15 @@ mz init
 
 ## 2. 项目配置
 主要需要设置的是项目根目录下的`.env`文件，主要是修改`PLUGIN_TYPE` 和 `SN8_OR_A0_LIST`，另外几项配置主要用于作为埋点通用参数，[埋点相关](https://github.com/MZ-FE/vue-webpack-weex/wiki#1-%E5%9F%8B%E7%82%B9)。
-还有一些在开发中可能要多次修改并查看修改结果的配置放在：`/src/config/index.js`，如果写在`.env`文件的话并使用webpack设置全局变量的话，每次修改就需要重启，写在`/src/config/index.js`则不需要重启。
+还有一些在开发中可能要多次修改并查看修改结果的配置放在：`/src/config/index.js`。
+如果写在`.env`文件的话并使用webpack设置全局变量的话，每次修改就需要重启；写在`/src/config/index.js`则不需要重启。
 
 
 插件版本全局变量为`PLUGIN_VERSION`
 
 ## 3. 项目启动
-配置好之后可以安装依赖然后启动项目
+进入第1步创建的项目目录。配置好之后可以安装依赖然后启动项目。
+
 ```
 # 先保证项目是一个git仓库
 git init
@@ -50,6 +52,21 @@ pnpm dev
 ## 5. 版本管理
 项目采用husky来实现git hook，并且建议使用`commitizen`来规范commit信息，可以通过`pnpm cz`或者`npx cz`来使用`commitizen`。
 如果需要发版的话可以使用`standard-version`工具，简单的发版只需要使用：`pnpm release`，如果需要自定义，比如自定义版本号、自定义后缀的话可以查看：[standard-version](https://github.com/conventional-changelog/standard-version)官网
+
+## 6. 插件构建
+```bash
+# 将清空 ./entry ./dist ./release 等输出目录
+pnpm clean:all
+
+# 将清空各输出目录，并构建输出到 ./dist
+pnpm build
+
+# 将清空各输出目录，并构建输出到 ./dist，同时将输出内容压缩为 .zip 文件到 ./release
+pnpm build:zip
+
+# 将清空各输出目录，重新构建输出，同时基于 webpack-bundle-analyzer 生成分析报告
+pnpm build:analyze
+```
 
 # 目录结构
 项目的目录结构如下：
@@ -72,7 +89,7 @@ pnpm dev
         └───welcome
 ```
 
-# 细节点
+# 使用细节
 ## 1. 埋点
 已经实现好一些埋点相关的操作方法（比如src/mixins/base.js里的viewappear方法），埋点相关信息需要在`.env`里配置，每个插件页都需要在里面添加`PAGE_XXX=XXX`，用来标注每个插件页名称，命名规则是：`scr/views/fooBar/index.vue`对应`.env`里的`PAGE_FOO_BAR`。
 

@@ -1,9 +1,8 @@
 # 和IOT模板的区别
-1. sass版本不一样，[vue-webpack-weex](https://github.com/MZ-FE/vue-webpack-weex)使用最新的dart-sass，安装比node-sass方便很多，而且项目还支持使用less，但是同一个项目建议只使用同一个预处理器。
-2. 项目结构不一样，IOT的模板项目结构层级过多，使用比较麻烦，[vue-webpack-weex](https://github.com/MZ-FE/vue-webpack-weex)的项目结构则将原来的src/widgets/xxx下的结构直接放到src下。
-3. 版本更新的webpack，更加简洁的webpack配置文件。
-4. 自动化生成entry目录，只需要在src/views目录下创建一个文件夹，并且在该文件夹下创建一个index.vue即可自动生成一个指向该index.vue的entry文件。（如果有多层目录会转成：`dir1_dir2[...].js`）
-5. 如果有多层目录，比如：view/dir1/dir2/dir3/index.vue，entry文件会转成dir1_dir2_dir3.js
+1. 项目结构不一样，IOT的模板项目结构层级过多，使用比较麻烦，[vue-webpack-weex](https://github.com/MZ-FE/vue-webpack-weex)的项目结构则将原来的src/widgets/xxx下的结构直接放到src下。
+2. 版本更新的webpack，更加简洁的webpack配置文件。
+3. 自动化生成entry目录，只需要在src/views目录下创建一个文件夹，并且在该文件夹下创建一个index.vue即可自动生成一个指向该index.vue的entry文件。（如果有多层目录会转成：`dir1_dir2[...].js`）
+4. 如果有多层目录，比如：view/dir1/dir2/dir3/index.vue，entry文件会转成dir1_dir2_dir3.js
 5. 支持vuex，使用vuex来进行全局状态管理可以让开发更加高效，项目更加简洁强壮。
 6. 在vuex的基础上编写好一些通用的业务代码，比如deviceInfo、deviceDetail数据获取、埋点相关的方法。
 7. `package.json`的version字段和打包构建流程生成的版本同步，插件版本全局变量为`PLUGIN_VERSION`
@@ -11,7 +10,9 @@
 # 快速上手
 
 ## 1. 创建项目
-  * 可以通过脚手架创建
+
+* 可以通过脚手架创建
+
 ```bash
 # 安装脚手架
 npm install -g mz-fe-cli
@@ -19,17 +20,18 @@ npm install -g mz-fe-cli
 # 创建项目（选择该模板）
 mz init
 ```
-  * 国内网络环境直接通过脚手架创建可能会有点慢，可以在项目首页下载源码，不过这样的话需要自己手动修改`package.json`的`name`和`version`
+
+* 国内网络环境直接通过脚手架创建可能会有点慢，可以在项目首页下载源码，不过这样的话需要自己手动修改`package.json`的`name`和`version`
 
 ## 2. 项目配置
 主要需要设置的是项目根目录下的`.env`文件，主要是修改`PLUGIN_TYPE` 和 `SN8_OR_A0_LIST`，另外几项配置主要用于作为埋点通用参数，[埋点相关](https://github.com/MZ-FE/vue-webpack-weex/wiki#1-%E5%9F%8B%E7%82%B9)。
 还有一些在开发中可能要多次修改并查看修改结果的配置放在：`/src/config/index.js`。
 如果写在`.env`文件的话并使用webpack设置全局变量的话，每次修改就需要重启；写在`/src/config/index.js`则不需要重启。
 
-
 插件版本全局变量为`PLUGIN_VERSION`
 
 ## 3. 项目启动
+
 进入第1步创建的项目目录。配置好之后可以安装依赖然后启动项目。
 
 ```
@@ -42,11 +44,12 @@ pnpm i
 # 启动dev服务，会监听文件修改并实时变化
 pnpm dev
 ```
+
 由于项目用到husky来挂载git hook，而husky的安装依赖git仓库，如果没有先`git init`再`pnpm i`，就会导致husky安装失败。
 `pnpm dev`后等待片刻后项目即可启动完成，如果最后输出包含：`0 errors`字段说明已经启动完成并且打包成功
 
 ## 4. 项目加载到美居
-最方便的方法是使用`pnpm adb`将文件通过adb push的方式推送到美居对应的文件目录，不过需要开启手机的USB调试并且和电脑进行认证才能使用adb。
+最方便的方法是使用`pnpm push`将文件通过adb push(推送到IOS需要在Linux系统)的方式推送到美居对应的文件目录，不过需要开启手机的USB调试并且和电脑进行认证才能使用adb。
 如果没办法开启USB调试的话只能将dist文件夹下的文件夹复制到：`Android/data/com.midea.ai.appliances/files/MideaHome`文件夹下。
 
 ## 5. 版本管理
@@ -104,10 +107,14 @@ entry自动生成的代码在`build/makeEntryFile.js`，比如生成entry文件�
 
 ## 5. 使用esnext的一些方法
 目前项目的babel能够转译es2015-es2018和一部分的es2019语法，如果需要在当前的全局变量注入一些新的esnext语法，可以使用core-js垫片，将有需要的方法注入原型当中，使用方法如下：
+
 ```js
 // 以es2022的Array.at方法为例
 import 'core-js/stable/array/at'
 const arr = [1,2,3]
 const lastItem = arr.at(-1)
 ```
+
 目前来说加入core-js只能向原型注入一些方法，如果是语法层面就不支持了，比如`let a = null; a ??= 1`
+
+[babel7分支](https://github.com/MZ-FE/vue-webpack-weex/tree/babel-7)支持babel7，可以转译包括es2022和stage1-4的一些语法，但是dolphin-weex-ui包还在使用`module.exports = xxx`这些commonjs写法，会导致运行时出错，目前还在和组件库负责人进行沟通。

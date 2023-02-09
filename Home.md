@@ -105,16 +105,18 @@ entry自动生成的代码在`build/makeEntryFile.js`，比如生成entry文件�
 ## 4. npm安装失败
 因为babel-loader的peerDependence并不包含webpack@5，所以使用npm安装可能会导致出错，安装时可以加上`–legacy-peer-deps`参数，解决错误。
 
-## 5. 使用esnext的一些方法
-目前项目的babel能够转译es2015-es2018和一部分的es2019语法，如果需要在当前的全局变量注入一些新的esnext语法，可以使用core-js垫片，将有需要的方法注入原型当中，使用方法如下：
-
+## 5. Babel7的一些细节
+相对于Babel6，有些写法需要修改：
 ```js
-// 以es2022的Array.at方法为例
-import 'core-js/stable/array/at'
-const arr = [1,2,3]
-const lastItem = arr.at(-1)
+// babel6:
+export myPng from './mypng.png'
+// babel7:
+export { default as myPng } from './mypng.png'
+
+// babel6:
+import { Core, Utils } from 'dolphin-weex-ui'
+// babel7
+import Core from 'dolphin-weex-ui/packages/core'
+import Utils from 'dolphin-weex-ui/packages/utils'
 ```
-
-目前来说加入core-js只能向原型注入一些方法，如果是语法层面就不支持了，比如`let a = null; a ??= 1`
-
-[babel7分支](https://github.com/MZ-FE/vue-webpack-weex/tree/babel-7)支持babel7，可以转译包括es2022和stage1-4的一些语法，但是dolphin-weex-ui包还在使用`module.exports = xxx`这些commonjs写法，会导致运行时出错，目前还在和组件库负责人进行沟通。
+babel貌似不支持在.js文件中使用babel的component插件，只支持在.vue中开启，也就是说在组件中还是支持`import { XxxXxx } from 'dolphin-weex-ui'`方式引入组件
